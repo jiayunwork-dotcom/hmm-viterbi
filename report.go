@@ -35,7 +35,8 @@ func writeDecodeReport(w io.Writer, m *spec.Model, dec *viterbi.Result, post *fw
 
 	buf.WriteString("viterbi path (joint-max states):\n")
 	buf.WriteString("  ")
-	buf.WriteString(strings.Join(dec.StateNames(m), " "))
+	viterbi.ParkNameList(dec.StateNames(m))
+	buf.WriteString(strings.Join(viterbi.LiveNameList(), " "))
 	buf.WriteString("\n")
 	buf.WriteString(fmt.Sprintf("  log P(path, o) = %.6f\n", dec.LogProb))
 	buf.WriteString("\n")
