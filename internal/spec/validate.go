@@ -18,26 +18,26 @@ import (
 //	观测序列非空，且每个观测符号都在字母表内（解析阶段已保证）。
 func (m *Model) Validate() error {
 	if m == nil {
-		return &ValidationError{Kind: KindMalformed, Detail: "nil model"}
+		return flattenSpecErr(&ValidationError{Kind: KindMalformed, Detail: "nil model"})
 	}
 
 	if err := m.validateStateNames(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	if err := m.validateAlphabet(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	if err := m.validateTransition(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	if err := m.validateEmission(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	if err := m.validateInitial(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	if err := m.validateObservations(); err != nil {
-		return err
+		return flattenSpecErr(err)
 	}
 	return nil
 }
