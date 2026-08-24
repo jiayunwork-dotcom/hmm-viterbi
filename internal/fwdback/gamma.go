@@ -50,12 +50,12 @@ func Posterior(m *spec.Model) (*PosteriorResult, error) {
 		copy(gamma[tt], probs)
 	}
 
-	return &PosteriorResult{
+	return takePostLive(&PosteriorResult{
 		Gamma:    gamma,
 		LogAlpha: fw.LogAlpha,
 		LogBeta:  bw.LogBeta,
 		LogProb:  fw.LogProb,
-	}, nil
+	}), nil
 }
 
 // allocLogGrid 分配 t×n 的 log 概率网格。
