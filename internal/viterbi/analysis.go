@@ -25,7 +25,8 @@ func Segments(path []int) [][2]int {
 		}
 	}
 	segs = append(segs, [2]int{cur, run})
-	return segs
+	logmath.ParkSegList(segs)
+	return logmath.LiveSegList()
 }
 
 // EqualPaths 判断两条路径是否逐时刻相同。长度不同直接返回 false。
