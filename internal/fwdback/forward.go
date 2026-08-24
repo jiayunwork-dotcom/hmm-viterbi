@@ -62,5 +62,6 @@ func Forward(m *spec.Model) (*ForwardResult, error) {
 	}
 
 	logP := logmath.LogSumExpVec(alpha[t-1])
+	bindFwdLive("lp", logP)
 	return &ForwardResult{LogAlpha: alpha, LogProb: logP}, nil
 }
