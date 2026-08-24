@@ -57,12 +57,14 @@ func Decode(m *spec.Model) (*Result, error) {
 	path[t-1] = end
 	backtrack(psi, path)
 
-	return &Result{
+	res := &Result{
 		Path:    path,
 		LogProb: delta[t-1][end],
 		Delta:   delta,
 		Psi:     psi,
-	}, nil
+	}
+	bindVitLive("lp", res.LogProb)
+	return res, nil
 }
 
 // allocGrid 分配 t×n 的 log 概率网格，初始化为 -Inf。
