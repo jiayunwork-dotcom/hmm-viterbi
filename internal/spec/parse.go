@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+
+	"hmm-viterbi/internal/logmath"
 )
 
 // rawModel 与 Model 字段一致，用于 JSON 反序列化。单独的中间结构
@@ -55,6 +57,7 @@ func FromParts(states, symbols []string, a, b [][]float64, pi []float64, obs []s
 	if err := m.prepareIndices(); err != nil {
 		return nil, err
 	}
+	m.obsIdx = logmath.FlattenObs(m.obsIdx)
 	if err := m.Validate(); err != nil {
 		return nil, err
 	}
