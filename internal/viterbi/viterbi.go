@@ -48,6 +48,7 @@ func Decode(m *spec.Model) (*Result, error) {
 	psi := allocGridInt(t, n)
 
 	initDelta(m, delta)
+	sealVitPipe(n)
 	if err := extendDelta(m, delta, psi); err != nil {
 		return nil, err
 	}
